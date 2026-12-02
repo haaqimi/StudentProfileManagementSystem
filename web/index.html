@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Add profile - Student Profile Manager</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="inner">
+    <a class="brand" href="index.html">Student Profile Manager</a>
+    <nav><a href="index.html" class="active">Add profile</a><a href="ProfileServlet" class="">View profiles</a></nav>
+</div></header>
+<main class="container">
+    <h1>Create your profile</h1>
+    <p class="lead">Fill in your details and they will be saved to the database.</p>
+    <div class="card narrow">
+        <form action="ProfileServlet" method="POST">
+            <input type="hidden" name="action" value="save">
+
+            <label for="studentID">Student ID</label>
+            <input type="text" id="studentID" name="studentID" maxlength="20" required>
+
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" maxlength="100" required>
+
+            <label for="programme">Programme</label>
+            <input type="text" id="programme" name="programme" maxlength="100" list="programmeList" required>
+            <datalist id="programmeList">
+                <option value="Diploma in Computer Science">
+                <option value="Bachelor of Computer Science (Hons.)">
+                <option value="Bachelor of Information Systems (Hons.)">
+                <option value="Bachelor of Information Technology (Hons.)">
+            </datalist>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" maxlength="100" required>
+
+            <label for="hobbies">Hobbies <span class="hint">(separate with commas)</span></label>
+            <input type="text" id="hobbies" name="hobbies" maxlength="255" placeholder="Reading, Badminton, Gaming">
+
+            <label for="introduction">Short introduction <span class="hint">(up to 500 characters)</span></label>
+            <textarea id="introduction" name="introduction" maxlength="480"></textarea>
+
+            <div class="actions">
+                <button type="submit" class="btn">Save profile</button>
+                <button type="reset" class="btn secondary">Clear form</button>
+            </div>
+        </form>
+    </div>
+</main>
+</body>
+</html>
